@@ -458,6 +458,13 @@ dopo il primo archivio scatterebbe sempre Caso B.
 
 Le note di archivio entrano negli `errors` mostrati nel messagebox finale.
 
+⚠️ **Accenti (2026-12-24, cliente «Modè Lorenzo»)**: `Dir.entries` su Windows dà i
+nomi in Windows-1252, `model.path` è in UTF-8. Con un accento sia nel percorso sia
+nel nome del file, `File.join` solleva `Encoding::CompatibilityError`: l'export non
+partiva, senza messaggi, e lasciava solo `Superate/NN` vuota. Per questo i nomi si
+leggono con `Dir.entries(dir, encoding: 'UTF-8')`: usarlo ovunque i nomi letti dal
+disco si uniscono a un percorso del modello.
+
 ### Nota "Version Control X" nel dialog Export (solo promemoria)
 
 In fondo alla sezione Output di `export.html` c'è un riquadro ambra

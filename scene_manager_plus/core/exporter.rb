@@ -839,7 +839,10 @@ module SceneManagerPlus
 
         # Lista contenuto di Immagini escludendo "." ".." e la sotto-cartella
         # Superate stessa (che ospita gli archivi precedenti).
-        existing = Dir.entries(img_dir).reject do |n|
+        # encoding: 'UTF-8' è necessario: senza, su Windows i nomi arrivano in
+        # Windows-1252 e il File.join con un img_dir accentato (UTF-8) solleva
+        # Encoding::CompatibilityError, fermando l'export senza messaggi.
+        existing = Dir.entries(img_dir, encoding: 'UTF-8').reject do |n|
           n == '.' || n == '..' || n == 'Superate'
         end
         return [img_dir, notes, nil] if existing.empty? # Case C
