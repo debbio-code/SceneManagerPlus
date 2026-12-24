@@ -292,7 +292,7 @@ Per il deploy ideale via symlink/junction (richiede admin) e altre note vedi
 
 Avvio: SketchUp 2019 → menu **Plugins → Scene Manager+** (o icona toolbar).
 
-**Versione nel titolo della finestra** (oggi `Scene Manager+ v1.1.1`, alzata il 2026-09-28): serve a
+**Versione nel titolo della finestra** (oggi `Scene Manager+ v1.1.2`, alzata il 2026-12-25): serve a
 verificare a colpo d'occhio che le postazioni dei colleghi girino tutte con la
 stessa build. Sorgente unica `SceneManagerPlus::PLUGIN_VERSION` in
 `scene_manager_plus.rb` (la stessa che va in `ext.version`), letta da
@@ -3982,8 +3982,8 @@ Nicola: 13 su 14; si salva solo l'id dell'istanza).
   da solo.
 - **Idea**: le pastiglie RAL dei generatori (`STRUCT_COLORS` nei loro
   `specs.rb`) fra i colori pronti del selettore.
-- **Versione**: `PLUGIN_VERSION` è rimasta 1.1.1. Va alzata prima di
-  distribuire ai colleghi: una build precedente che riscrive una variante
+- **Versione**: alzata a 1.1.2 il 2026-12-25. Tutti i colleghi vanno
+  portati a questa: una build precedente che riscrive una variante
   ne perde gli override di materiale.
 
 ### Conseguenze UX accettate
